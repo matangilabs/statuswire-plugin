@@ -157,6 +157,7 @@ The feed service, [statuswire-feeds](https://github.com/boffti/statuswire-feeds)
 | [`plugin/`](plugin) | The plugin: this folder is all that gets installed |
 | `plugin/.claude-plugin/plugin.json` | The manifest for Claude |
 | `plugin/.codex-plugin/plugin.json` | The manifest for ChatGPT and Codex, with the test cases for reviewers |
+| `scripts/openai_zip.py` | Makes the ZIP for OpenAI's plugin portal |
 | `plugin/.mcp.json` | The address of the server |
 | `plugin/skills/` | The two skills |
 | `.claude-plugin/marketplace.json` | Lets Claude Code install the plugin from this repository |

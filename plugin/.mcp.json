@@ -2,8 +2,7 @@
   "mcpServers": {
     "statuswire": {
       "type": "http",
-      "url": "https://feeds.statuswire.foo/mcp",
-      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+      "url": "https://feeds.statuswire.foo/mcp"
     }
   }
 }
