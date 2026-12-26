@@ -1,6 +1,6 @@
 {
   "name": "statuswire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Is it us, or them? Checks what the services you depend on report on their own public status pages. Read-only, no account.",
   "author": { "name": "Aneesh Melkot", "url": "https://statuswire.foo" },
   "homepage": "https://statuswire.foo",
@@ -24,9 +24,7 @@
       "Does GitHub report a problem right now?",
       "Which services report an incident right now?",
       "Our checkout fails. We use Stripe, Twilio and AWS. Is it us, or them?"
-    ],
-    "composerIcon": "./assets/icon.svg",
-    "logo": "./assets/icon.svg"
+    ]
   },
   "extensions": {
     "com.openai": {

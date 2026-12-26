@@ -3,24 +3,31 @@
 Run: python3 scripts/openai_zip.py [output.zip]
 
 OpenAI wants each MCP server to say how it signs people in. Anthropic's directory refuses that field in the plugin's
-.mcp.json. So the field is not in the repository, and this script adds it to the copy in the ZIP.
+.mcp.json. It also refuses images in the plugin other than its own icon, and text that names one. So the field, the
+logo and its path are not in plugin/, and this script adds them to the ZIP.
 """
 import json
 import sys
 import zipfile
 from pathlib import Path
 
-PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
+ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugin"
+LOGO = "assets/icon.svg"
 NO_SIGN_IN = {"com.openai": {"auth": {"type": "none"}}}
 
 
 def contents(path: Path) -> bytes:
-    if path != PLUGIN / ".mcp.json":
+    name = path.relative_to(PLUGIN).as_posix()
+    if name not in (".mcp.json", ".codex-plugin/plugin.json"):
         return path.read_bytes()
     config = json.loads(path.read_text())
-    for server in config["mcpServers"].values():
-        server["extensions"] = NO_SIGN_IN
-    return (json.dumps(config, indent=2) + "\n").encode()
+    if name == ".mcp.json":
+        for server in config["mcpServers"].values():
+            server["extensions"] = NO_SIGN_IN
+    else:
+        config["interface"].update(composerIcon=f"./{LOGO}", logo=f"./{LOGO}")
+    return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode()
 
 
 def main() -> None:
@@ -30,7 +37,8 @@ def main() -> None:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for path in files:
             z.writestr(path.relative_to(PLUGIN).as_posix(), contents(path))
-    print(f"{out}: {len(files)} files")
+        z.write(ROOT / LOGO, LOGO)
+    print(f"{out}: {len(files) + 1} files")
 
 
 if __name__ == "__main__":

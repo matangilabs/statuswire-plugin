@@ -1,7 +1,7 @@
 {
   "name": "statuswire",
   "displayName": "statuswire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Is it us, or them? Checks what the services you depend on report on their own public status pages. Read-only, no account.",
   "author": { "name": "Aneesh Melkot", "url": "https://statuswire.foo" },
   "icon": "./.claude-plugin/icon.png",
