@@ -1,7 +1,7 @@
 {
   "name": "statuswire",
   "description": "The statuswire plugin: is it us, or them?",
-  "owner": { "name": "Aneesh", "url": "https://statuswire.foo" },
+  "owner": { "name": "Aneesh Melkot", "url": "https://statuswire.foo" },
   "plugins": [
     {
       "name": "statuswire",
