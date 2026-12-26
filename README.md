@@ -40,7 +40,7 @@ When a build, a deploy or an API call fails, the cause is your own code or a ser
 https://feeds.statuswire.foo/mcp
 ```
 
-The plugin also has a manifest for ChatGPT and Codex. It is not in the Claude or OpenAI directory yet.
+The plugin is not in the Claude or OpenAI directory yet. The files for ChatGPT and Codex are in [`openai/`](openai).
 
 ## What to ask
 
@@ -156,8 +156,9 @@ The feed service, [statuswire-feeds](https://github.com/boffti/statuswire-feeds)
 | --- | --- |
 | [`plugin/`](plugin) | The plugin: this folder is all that gets installed |
 | `plugin/.claude-plugin/plugin.json` | The manifest for Claude |
-| `plugin/.codex-plugin/plugin.json` | The manifest for ChatGPT and Codex, with the test cases for reviewers |
+| `openai/plugin.json` | The manifest for ChatGPT and Codex, with the test cases for reviewers |
 | `scripts/openai_zip.py` | Makes the ZIP for OpenAI's plugin portal |
+| `scripts/check_plugin.py` | Looks in `plugin/` for text and images that Anthropic's directory refuses |
 | `plugin/.mcp.json` | The address of the server |
 | `plugin/skills/` | The two skills |
 | `.claude-plugin/marketplace.json` | Lets Claude Code install the plugin from this repository |

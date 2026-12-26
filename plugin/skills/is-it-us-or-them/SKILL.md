@@ -1,6 +1,6 @@
 ---
 name: is-it-us-or-them
-description: Check whether an outside service reports a problem. Use when a build, deploy, install, login, payment, email, webhook or API call fails, hangs or is slow and an outside service may be involved, or when someone asks if a service such as GitHub, AWS, npm or Stripe is down.
+description: Check whether an outside service reports a problem. Use when a build, deploy, dependency update, login, payment, email, webhook or API call fails, hangs or is slow and an outside service may be involved, or when someone asks if a service such as GitHub, AWS or Stripe is down.
 ---
 
 # Is it us, or them?

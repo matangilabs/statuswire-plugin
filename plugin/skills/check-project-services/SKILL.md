@@ -7,8 +7,8 @@ description: List the outside services a code project depends on and check what 
 
 1. **Find the services** in the project's files:
    - Package manifests: SDKs such as `stripe`, `boto3` or `openai`.
-   - Infrastructure and CI files: Terraform, Docker, workflow files.
-   - Variable names in example env files, such as `.env.example`. Do not open `.env` or other files that hold real secrets.
+   - Infrastructure, container and CI files.
+   - Variable names in example environment files that hold no real values. Do not open the real environment file or any other file that holds secrets.
    - Host names that the code calls.
 2. **Match each one** with `find_vendor`. Use the id it returns. Keep a list of services with no match.
 3. **Check them together.** Call `current_problems` once with all the ids. It takes up to 200.
