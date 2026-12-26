@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The pictures in the README. make.mjs opens this page once for each picture and calls draw(seconds). -->
+<style>
+  @font-face { font-family: Geist; src: url(geist.woff2); font-weight: 400 500 }
+  @font-face { font-family: "Geist Mono"; src: url(geist-mono.woff2); font-weight: 400 500 }
+  :root { --page: #fafafa; --card: #fff; --line: #dedede; --text: #171717; --quiet: #6b6b6b; --red: #c9252b; --green: #1a8a50; --redcard: #fdf0f0; --bar: #171717 }
+  [data-theme=dark] { --page: #141414; --card: #1b1b1b; --line: #303030; --text: #ededed; --quiet: #9a9a9a; --red: #ff6369; --green: #34c77b; --redcard: #2b1719; --bar: #ededed }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: var(--page); color: var(--text); font: 400 16px/1.45 Geist; overflow: hidden }
+  .mono { font-family: "Geist Mono" }
+  .quiet { color: var(--quiet) } .red { color: var(--red) } .green { color: var(--green) }
+  .frame { display: none; width: 100vw; height: 100vh; border: 1px solid var(--line) }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 9px; background: var(--green); flex: none }
+  .dot.bad { background: var(--red) }
+  img { display: block; border-radius: 6px }
+  img[src*=openai] { background: #fff } /* its logo is black on nothing */
+
+  /* the conversation */
+  #demo.on { display: flex; flex-direction: column }
+  header { display: flex; align-items: center; gap: 10px; padding: 0 24px; height: 52px; border-bottom: 1px solid var(--line); font-weight: 500; flex: none }
+  header .quiet { margin-left: auto; font-weight: 400; font-size: 14px }
+  .chat { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 13px; min-height: 0 }
+  .ask { align-self: flex-end; border: 1px solid var(--line); background: var(--card); padding: 10px 16px; border-radius: 12px; font-size: 18px; min-height: 48px }
+  .step { display: flex; align-items: center; gap: 10px; font-size: 14.5px }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+  .service { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 12px 14px; height: 86px }
+  .service.bad { border-color: var(--red); background: var(--redcard) }
+  .service div { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 18px }
+  .service p { font-size: 14.5px; margin-top: 8px }
+  .answer { font-size: 17px; margin-top: 7px; display: flex; flex-direction: column; gap: 7px }
+  .answer b { font-weight: 500; font-size: 20px }
+  footer { padding: 0 24px 14px; font-size: 13px; color: var(--quiet); flex: none }
+  .phone header { padding: 0 14px } .phone .chat { padding: 14px; gap: 11px } .phone footer { padding: 0 14px 12px }
+  .phone .ask { font-size: 16px } .phone .step { font-size: 12px; gap: 7px } .phone .services { gap: 7px }
+  .phone .service { padding: 9px; height: 74px } .phone .service div { font-size: 15px; gap: 6px } .phone .service img { width: 22px; height: 22px } .phone .service p { font-size: 12.5px; line-height: 1.25 }
+  .phone .answer { font-size: 15px } .phone .answer b { font-size: 17px; line-height: 1.3 }
+
+  /* the cards */
+  .cardpic.on { display: flex; flex-direction: column }
+  .cardpic h2 { font-weight: 500; font-size: 29px; letter-spacing: -.02em; display: flex; align-items: center; gap: 13px; padding: 0 26px; height: 84px; border-bottom: 1px solid var(--line); flex: none }
+  .cardpic .body { padding: 22px 26px; flex: 1; display: flex; flex-direction: column; gap: 12px }
+  .row { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 9px; padding: 0 16px; height: 62px; font-size: 20px; flex: none }
+  .row > :last-child { margin-left: auto }
+  .row .mono { font-size: 16px }
+  .num { color: var(--quiet); font-size: 17px; width: 16px }
+
+  /* the catalogue */
+  #catalogue.on { display: block; padding: 24px 28px }
+  #catalogue h2 { font-weight: 500; font-size: 27px; letter-spacing: -.02em; display: flex; align-items: baseline }
+  #catalogue h2 span { margin-left: auto; font-size: 14px; font-weight: 400; letter-spacing: 0 }
+  #catalogue.phone { padding: 20px 18px } #catalogue.phone h2 { font-size: 22px }
+  .bars { margin-top: 18px; display: grid; grid-auto-flow: column; column-gap: 44px; row-gap: 10px }
+  .bar { display: grid; grid-template-columns: 124px 1fr 34px; align-items: center; gap: 10px; font-size: 16px }
+  .bar i { height: 14px; background: var(--bar); border-radius: 0 3px 3px 0 }
+  .bar em { font-style: normal; text-align: right; color: var(--quiet) }
+</style>
+<div class="frame" id="demo">
+  <header><span class="dot"></span>statuswire<span class="quiet">An AI assistant with the plugin</span></header>
+  <div class="chat">
+    <div class="ask"></div>
+    <div class="step" data-at="3"><span class="dot"></span><span class="mono">skill <span class="quiet">is-it-us-or-them</span></span></div>
+    <div class="step" data-at="3.8"><span class="dot"></span><span class="mono">current_problems <span class="quiet">stripe, twilio, aws</span></span></div>
+    <div class="services" data-at="4.2"></div>
+    <div class="answer"></div>
+  </div>
+  <footer data-at="0"></footer>
+</div>
+<div class="frame cardpic" id="us-or-them"><h2><span class="dot"></span>is-it-us-or-them</h2><div class="body"></div></div>
+<div class="frame cardpic" id="project"><h2><span class="dot"></span>check-project-services</h2><div class="body"></div></div>
+<div class="frame" id="catalogue"></div>
+<script type="module">
+  const q = new URLSearchParams(location.search), $ = (s) => document.querySelector(s);
+  const data = await (await fetch("data.json")).json();
+  document.documentElement.dataset.theme = q.get("theme");
+  const pic = q.get("pic"), frame = document.getElementById(pic);
+  frame.classList.add("on");
+  if (q.has("phone")) frame.classList.add("phone");
+  const NAMES = { stripe: "Stripe", twilio: "Twilio", aws: "AWS", openai: "OpenAI", github: "GitHub", vercel: "Vercel" };
+  const logo = (id, size) => `<img src="logos/${id}.png" width="${size}" height="${size}" alt="">`;
+  const openOf = (list, id) => list.find((p) => p.id === id)?.open.length ?? 0;
+  const says = (n) => (n ? `${n} open incident${n > 1 ? "s" : ""}` : "Nothing open");
+  const day = new Date(data.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+  // The conversation. The states are what the server answered. The assistant's words are an example, written for that answer:
+  // write them again when data.json changes.
+  const ASK = "Our checkout fails. We use Stripe, Twilio and AWS. Is it us, or them?";
+  const ANSWER = [
+    [6.6, "<b>Probably us. No open incident fits a failing checkout.</b>"],
+    [7.6, "Twilio reports 4 open incidents: SMS delivery in Italy, Mexico and Oman, and voice calls to Bulgaria."],
+    [8.8, "Stripe and AWS report nothing open. That does not prove that they work."],
+    [9.8, "<span class=quiet>Next: check the last deploy and the checkout logs.</span>"],
+  ];
+  if (pic === "demo") {
+    $(".services").innerHTML = ["stripe", "twilio", "aws"].map((id) => `<div class="service" data-id="${id}"><div>${logo(id, 28)}${NAMES[id]}</div><p></p></div>`).join("");
+    $(".answer").innerHTML = ANSWER.map(([at, text]) => `<p data-at="${at}">${text}</p>`).join("");
+    $("footer").textContent = `Statuses: the live server, ${day}. The conversation is an example.`;
+  }
+  if (pic === "us-or-them")
+    frame.querySelector(".body").innerHTML = [["Name the services in the error", ""], ["Ask what each one reports", "4 tools"], ["Compare the times and the parts", ""], ["Say what fits, and what to do next", ""]]
+      .map(([text, note], k) => `<div class="row"><span class="num">${k + 1}</span><span>${text}</span><span class="mono quiet">${note}</span></div>`).join("");
+  if (pic === "project")
+    frame.querySelector(".body").innerHTML = [["stripe", "package.json"], ["openai", ".env.example"], ["github", ".github/workflows"], ["vercel", "vercel.json"]]
+      .map(([id, file]) => [id, file, openOf(data.project, id)])
+      .map(([id, file, n]) => `<div class="row">${logo(id, 32)}<span>${NAMES[id]}</span><span class="mono quiet">${file}</span><span class="${n ? "red" : "green"}">${says(n)}</span></div>`).join("");
+  if (pic === "catalogue") {
+    const list = Object.entries(data.categories).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), rows = q.has("phone") ? list.length : Math.ceil(list.length / 2);
+    frame.innerHTML = `<h2>${data.total} status pages<span class="quiet">${day}</span></h2><div class="bars" style="grid-template-rows:repeat(${rows},auto)">` +
+      list.map(([name, n]) => `<div class="bar"><span>${name}</span><i style="width:${(n / list[0][1]) * 100}%"></i><em>${n}</em></div>`).join("") + "</div>";
+  }
+
+  window.draw = (t) => {
+    if (pic !== "demo") return;
+    $(".ask").textContent = ASK.slice(0, Math.max(0, Math.round((t - 0.4) * 34))) || " ";
+    for (const el of document.querySelectorAll("[data-at]")) el.style.opacity = Math.min(1, Math.max(0, (t - el.dataset.at) / 0.3 + (+el.dataset.at ? 0 : 1)));
+    document.querySelectorAll(".service").forEach((el, k) => {
+      const n = openOf(data.checkout, el.dataset.id), told = t >= 5 + k * 0.4;
+      el.classList.toggle("bad", told && n > 0);
+      el.lastElementChild.className = told ? (n ? "red" : "green") : "quiet";
+      el.lastElementChild.textContent = told ? says(n) : "Reading...";
+    });
+  };
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode()));
+  window.draw(99);
+  window.ready = true;
+</script>

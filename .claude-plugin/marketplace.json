@@ -1,0 +1,12 @@
+{
+  "name": "statuswire",
+  "description": "The statuswire plugin: is it us, or them?",
+  "owner": { "name": "Aneesh", "url": "https://statuswire.foo" },
+  "plugins": [
+    {
+      "name": "statuswire",
+      "source": "./plugin",
+      "description": "Checks what the services you depend on report on their own public status pages. Read-only, no account."
+    }
+  ]
+}

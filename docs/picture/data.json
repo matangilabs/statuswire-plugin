@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-26T17:15:46.917Z",
+  "checkout": [
+    {
+      "id": "twilio",
+      "state": "incident",
+      "open": [
+        "SMS Delivery Failures from a Subset of Twilio Longcodes to Wind Tre Italy",
+        "SMS Delivery Delays from a Subset of Twilio Long Codes to Mexico",
+        "SMS Delivery Delays From a Subset of Twilio Alphanumeric Sender ID to Mobile Oman",
+        "Voice Call Failures From Twilio Phone Numbers to Bulgaria"
+      ],
+      "planned": 5
+    }
+  ],
+  "project": [],
+  "total": 969,
+  "categories": {
+    "Communication": 42,
+    "Security": 89,
+    "Dev tools": 118,
+    "HR": 28,
+    "Marketing": 60,
+    "Data": 72,
+    "Hosting": 40,
+    "Productivity": 114,
+    "Payments": 77,
+    "Analytics": 32,
+    "Design": 13,
+    "AI": 94,
+    "Monitoring": 32,
+    "Cloud": 46,
+    "Support": 28,
+    "Email": 20,
+    "Commerce": 17,
+    "Social": 14,
+    "Media": 33
+  }
+}

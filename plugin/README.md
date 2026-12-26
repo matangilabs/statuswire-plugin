@@ -4,6 +4,14 @@ Is it us, or them? When a build, a deploy or an API call fails, this plugin chec
 
 It covers more than 900 services, such as GitHub, AWS, Stripe, npm and Cloudflare. It needs no account and no key.
 
+## Install
+
+In Claude Code 2.1.275 or later:
+
+```text
+/plugin install statuswire --marketplace matangilabs/statuswire-plugin
+```
+
 ## Ask
 
 - "Does GitHub report a problem right now?"
