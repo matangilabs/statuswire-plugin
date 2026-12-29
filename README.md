@@ -17,6 +17,8 @@
 <p align="center">
   <a href="https://feeds.statuswire.foo/v1/vendors.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffeeds.statuswire.foo%2Fv1%2Fvendors.json&query=%24.vendors.length&label=status%20pages&style=flat-square&labelColor=171717&color=52525b" alt="Number of status pages in the catalogue"></a>
   <a href="https://feeds.statuswire.foo/v1/health.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffeeds.statuswire.foo%2Fv1%2Fhealth.json&query=%24.totals.working&label=read%20right%20now&style=flat-square&labelColor=171717&color=16a34a" alt="Number of status pages being read right now"></a>
+  <a href="https://claude.ai/plugins/id/7eea8ed1-8491-4851-bdeb-684f65c70388%40anthropic-plugin-directory?via=directory"><img src="https://img.shields.io/badge/Claude-plugin-ae5630?logo=claude&logoColor=white&style=flat-square&labelColor=171717" alt="The statuswire plugin in Claude&#39;s directory"></a>
+  <a href="https://github.com/boffti/statuswire-feeds/blob/main/docs/mcp.md"><img src="https://img.shields.io/badge/MCP-server-52525b?logo=modelcontextprotocol&logoColor=white&style=flat-square&labelColor=171717" alt="A remote MCP server for AI assistants"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525b?style=flat-square&labelColor=171717" alt="MIT license"></a>
 </p>
 
@@ -27,6 +29,8 @@
 When a build, a deploy or an API call fails, the cause is your own code or a service you depend on. This plugin lets an assistant read the status pages of those services, and compare what they report with what failed. In the example above, one service has open incidents, but none of them fits a failing checkout.
 
 ## Quick start
+
+**Claude.** [Get the plugin](https://claude.ai/plugins/id/7eea8ed1-8491-4851-bdeb-684f65c70388%40anthropic-plugin-directory?via=directory) in Claude's directory. Then add its connector, which gives Claude the four tools. Claude marks the connector as unverified, and asks you to accept that.
 
 **Claude Code**, version 2.1.275 or later:
 
@@ -40,7 +44,7 @@ When a build, a deploy or an API call fails, the cause is your own code or a ser
 https://feeds.statuswire.foo/mcp
 ```
 
-The plugin is not in the Claude or OpenAI directory yet. The files for ChatGPT and Codex are in [`openai/`](openai).
+The plugin is not in the OpenAI directory yet. The files for ChatGPT and Codex are in [`openai/`](openai).
 
 ## What to ask
 
@@ -179,6 +183,7 @@ The code of the server and its tests are in [statuswire-feeds](https://github.co
 | --- | --- |
 | [**The wall**](https://github.com/boffti/statuswire) | Every service's status page on one screen |
 | [**The feed service**](https://github.com/boffti/statuswire-feeds) | The open data and the MCP server behind this plugin |
+| [**The command**](https://www.npmjs.com/package/statuswire) | `npx statuswire check github`, from a terminal or any CI |
 | [**The GitHub Action**](https://github.com/boffti/statuswire-action) | The same question, answered in your CI |
 
 ## Help
